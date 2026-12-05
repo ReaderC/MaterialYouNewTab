@@ -28,6 +28,21 @@ const zh = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "维基百科",
     "quoraEngine": "Quora",
+    "showImageSearch": "图片搜索",
+    "showImageSearchInfo": "显示图片搜索按钮",
+    "searchEnginesTitle": "搜索引擎",
+    "searchEnginesInfo": "显示或隐藏搜索引擎",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "图片",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
+    "linuxdoEngine": "Linux DO",
+    "bilibiliEngine": "哔哩哔哩",
 
     // Body - Left Section
     // Greeting
@@ -123,6 +138,12 @@ const zh = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
+    "qwen": "Qwen",
+    "firefly": "Adobe Firefly",
+    "kimi": "Kimi",
+    "doubao": "豆包",
+    "minimax": "MiniMax",
 
     // AI Tools - Modal
     "ai_tools": "AI工具",
@@ -224,6 +245,12 @@ const zh = {
 
     // Wallpaper
     "uploadWallpaperText": "上传壁纸",
+    "blurOn": "模糊开",
+    "blurOff": "模糊关",
+    "blurStrengthTitle": "模糊强度",
+    "adjustBlurStrengthDesc": "调整壁纸模糊强度",
+    "brightnessTitle": "明暗度",
+    "adjustBrightnessDesc": "调整壁纸明暗度",
     "opacityTitle": "透明度",
     "adjustOpacityDesc": "调整界面透明度",
 

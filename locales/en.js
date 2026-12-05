@@ -28,6 +28,21 @@ const en = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Wikipedia",
     "quoraEngine": "Quora",
+    "showImageSearch": "Image Search",
+    "showImageSearchInfo": "Show image search button",
+    "searchEnginesTitle": "Search Engines",
+    "searchEnginesInfo": "Show or hide search engines",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "Images",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
+    "linuxdoEngine": "Linux DO",
+    "bilibiliEngine": "Bilibili",
 
     // Body - Left Section
     // Greeting
@@ -185,6 +200,12 @@ const en = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
+    "qwen": "Qwen",
+    "firefly": "Adobe Firefly",
+    "kimi": "Kimi",
+    "doubao": "Doubao",
+    "minimax": "MiniMax",
 
     // AI Tools - Modal
     "ai_tools": "AI Tools", // Tooltip in the new tab
@@ -298,6 +319,12 @@ const en = {
 
     // Wallpaper
     "uploadWallpaperText": "Upload Wallpaper",    // Keep this short
+    "blurOn": "Blur On",
+    "blurOff": "Blur Off",
+    "blurStrengthTitle": "Blur Strength",
+    "adjustBlurStrengthDesc": "Adjust wallpaper blur intensity",
+    "brightnessTitle": "Brightness",
+    "adjustBrightnessDesc": "Adjust wallpaper brightness",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
 

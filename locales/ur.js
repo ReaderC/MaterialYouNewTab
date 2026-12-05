@@ -57,6 +57,7 @@ const ur = {
     "copilot": "کوپائلٹ",
     "perplexity": "پرپلکسیٹی",
     "metaAI": "میٹا اے آئی",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "اے آئی ٹولز",
@@ -120,6 +121,10 @@ const ur = {
 
     // Wallpaper
     "uploadWallpaperText": "وال پیپر اپلوڈ کریں",
+    "blurStrengthTitle": "دھندلاپن کی شدت",
+    "adjustBlurStrengthDesc": "وال پیپر دھندلاپن ایڈجسٹ کریں",
+    "brightnessTitle": "چمک",
+    "adjustBrightnessDesc": "وال پیپر چمک ایڈجسٹ کریں",
 
     // Wallpaper Alerts
     "confirmWallpaper": "کیا آپ آج کے لیے ایک نئی تصویر کو وال پیپر کے طور پر سیٹ کرنا چاہتے ہیں؟",

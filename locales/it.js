@@ -95,6 +95,7 @@ const it = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Strumenti IA",
@@ -181,6 +182,10 @@ const it = {
 
     // Wallpaper
     "uploadWallpaperText": "Carica immagine",
+    "blurStrengthTitle": "Intensità sfocatura",
+    "adjustBlurStrengthDesc": "Regola sfocatura dello sfondo",
+    "brightnessTitle": "Luminosità",
+    "adjustBrightnessDesc": "Regola luminosità dello sfondo",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Vuoi impostare una nuova immagine come sfondo per oggi?",

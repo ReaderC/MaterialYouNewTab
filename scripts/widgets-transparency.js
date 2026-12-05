@@ -46,12 +46,30 @@ function startDrag() {
 }
 
 // Click or touch on bar: move slider and enable drag
+const disableBlurWhileAdjusting = (e) => {
+    e.preventDefault();
+    if (localStorage.getItem("wallpaperBlurred") === "true") {
+        document.body.classList.add("blur-temp-disabled");
+        document.documentElement.classList.remove("wallpaper-blurred-preload");
+    }
+    handleDrag(e);
+    startDrag();
+    
+    // Re-enable blur after dragging ends
+    const reenableBlur = () => {
+        document.body.classList.remove("blur-temp-disabled");
+        if (localStorage.getItem("wallpaperBlurred") === "true") {
+            document.documentElement.classList.add("wallpaper-blurred-preload");
+        }
+        document.removeEventListener("mouseup", reenableBlur);
+        document.removeEventListener("touchend", reenableBlur);
+    };
+    document.addEventListener("mouseup", reenableBlur);
+    document.addEventListener("touchend", reenableBlur);
+};
+
 ["mousedown", "touchstart"].forEach(evt => {
-    opacityBar.addEventListener(evt, e => {
-        e.preventDefault();
-        handleDrag(e);
-        startDrag();
-    }, { passive: false });
+    opacityBar.addEventListener(evt, disableBlurWhileAdjusting, { passive: false });
 });
 
 // Initialize with saved opacity value or default to 90%

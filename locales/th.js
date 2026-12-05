@@ -101,6 +101,7 @@ const th = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "เครื่องมือ AI",
@@ -191,6 +192,10 @@ const th = {
 
     // Wallpaper
     "uploadWallpaperText": "อัปโหลดวอลเปเปอร์",
+    "blurStrengthTitle": "ความเลือน",
+    "adjustBlurStrengthDesc": "ปรับความเลือนของวอลเปเปอร์",
+    "brightnessTitle": "ความสว่าง",
+    "adjustBrightnessDesc": "ปรับความสว่างของวอลเปเปอร์",
     "opacityTitle": "ความทึบแสง",
     "adjustOpacityDesc": "ปรับความโปร่งใสของอินเทอร์เฟซ",
 

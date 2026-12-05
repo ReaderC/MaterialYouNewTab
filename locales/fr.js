@@ -28,6 +28,19 @@ const fr = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Wikipedia",
     "quoraEngine": "Quora",
+    "showImageSearch": "Recherche d'Images",
+    "showImageSearchInfo": "Afficher le bouton de recherche d'images",
+    "searchEnginesTitle": "Moteurs de Recherche",
+    "searchEnginesInfo": "Afficher ou masquer les moteurs de recherche",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "Images",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipédia",
+    "hideQuoraEngine": "Quora",
 
     // Body - Left Section
     // Greeting
@@ -123,6 +136,7 @@ const fr = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Outils IA",
@@ -224,6 +238,10 @@ const fr = {
 
     // Wallpaper
     "uploadWallpaperText": "Charger un fond d'écran",
+    "blurStrengthTitle": "Intensité du flou",
+    "adjustBlurStrengthDesc": "Ajuster le flou du papier peint",
+    "brightnessTitle": "Luminosité",
+    "adjustBrightnessDesc": "Ajuster la luminosité du papier peint",
     "opacityTitle": "Opacité",
     "adjustOpacityDesc": "Ajuster la transparence de l'interface",
 

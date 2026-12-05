@@ -28,6 +28,19 @@ const ko = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Wikipedia",
     "quoraEngine": "Quora",
+    "showImageSearch": "이미지 검색",
+    "showImageSearchInfo": "이미지 검색 버튼 표시",
+    "searchEnginesTitle": "검색 엔진",
+    "searchEnginesInfo": "검색 엔진 표시/숨기기",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "이미지",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
 
     // Body - Left Section
     // Greeting
@@ -123,6 +136,7 @@ const ko = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI 도구",
@@ -226,6 +240,10 @@ const ko = {
 
     // Wallpaper
     "uploadWallpaperText": "배경화면 업로드",
+    "blurStrengthTitle": "흐림 강도",
+    "adjustBlurStrengthDesc": "배경 흐림 정도 조절",
+    "brightnessTitle": "밝기",
+    "adjustBrightnessDesc": "배경 밝기 조절",
     "opacityTitle": "투명도",
     "adjustOpacityDesc": "인터페이스 투명도 조절",
 

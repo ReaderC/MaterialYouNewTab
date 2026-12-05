@@ -112,6 +112,7 @@ const mr = {
     "perplexity": "पर्प्लेक्सिटी",
     "deepseek": "डीपसीक",
     "metaAI": "मेटा AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI साधने",
@@ -211,6 +212,10 @@ const mr = {
 
     // Wallpaper
     "uploadWallpaperText": "वॉलपेपर सेट करा",
+    "blurStrengthTitle": "धुसरपणा तीव्रता",
+    "adjustBlurStrengthDesc": "वॉलपेपर धुसरपणा समायोजित करा",
+    "brightnessTitle": "चमक",
+    "adjustBrightnessDesc": "वॉलपेपर चमक समायोजित करा",
     "opacityTitle": "अपारदर्शकता",
     "adjustOpacityDesc": "इंटरफेसची अपारदर्शकता समायोजित करा",
 

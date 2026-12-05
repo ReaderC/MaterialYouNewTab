@@ -69,8 +69,15 @@ function toggleSearchEngines(category) {
     searchWith.innerText = translations[currentLanguage]?.[searchModeName] || translations["en"][searchModeName];
 
     searchEngines.forEach(engine => {
-        if (engine.getAttribute("data-category") === category) {
-            engine.style.display = "flex";
+        const engineCategory = engine.getAttribute("data-category");
+        const engineValue = engine.querySelector('input[type="radio"]').value;
+
+        if (engineCategory === category) {
+            // Check if this engine should be hidden based on settings
+            const settingKey = getEngineSettingKey(engineValue);
+            const showEngine = localStorage.getItem(settingKey);
+            const shouldShow = showEngine !== "false";
+            engine.style.display = shouldShow ? "flex" : "none";
         } else {
             engine.style.display = "none";
         }
@@ -81,6 +88,22 @@ function toggleSearchEngines(category) {
             radioBtn.dispatchEvent(new Event("change"));
         }
     });
+}
+
+// Get the setting key for an engine value
+function getEngineSettingKey(engineValue) {
+    const mapping = {
+        "engine1": "showGoogleEngine",
+        "engine2": "showDuckEngine",
+        "engine3": "showBingEngine",
+        "engine4": "showBraveEngine",
+        "engine5": "showYoutubeEngine",
+        "engine6": "showImagesEngine",
+        "engine7": "showRedditEngine",
+        "engine8": "showWikipediaEngine",
+        "engine9": "showQuoraEngine"
+    };
+    return mapping[engineValue] || null;
 }
 
 // Search function
@@ -633,3 +656,209 @@ document.addEventListener("keydown", function (event) {
         searchbar.classList.add("active");
     }
 });
+
+/* ---------- Image Search by SauceNAO ---------- */
+const imageSearchIcon = document.getElementById("imageSearchIcon");
+const imageSearchInput = document.getElementById("imageSearchInput");
+
+if (imageSearchIcon && imageSearchInput) {
+    // Click on image search icon to trigger file input
+    imageSearchIcon.addEventListener("click", () => {
+        imageSearchInput.click();
+    });
+
+    // Handle file selection
+    imageSearchInput.addEventListener("change", async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // Check if it's an image file
+        if (!file.type.startsWith("image/")) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        // Show loading state
+        imageSearchIcon.style.opacity = "0.5";
+        imageSearchIcon.style.pointerEvents = "none";
+
+        try {
+            // Convert image to base64
+            const base64Image = await fileToBase64(file);
+
+            // Submit to SauceNAO
+            await searchOnSauceNAO(base64Image, file.name);
+        } catch (error) {
+            console.error("Image search error:", error);
+            alert("Failed to search image. Please try again.");
+        } finally {
+            // Reset loading state
+            imageSearchIcon.style.opacity = "1";
+            imageSearchIcon.style.pointerEvents = "auto";
+            // Clear input so same file can be selected again
+            imageSearchInput.value = "";
+        }
+    });
+}
+
+// Convert file to base64
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+// Search on SauceNAO using their form submission
+async function searchOnSauceNAO(base64Image, fileName) {
+    // SauceNAO uses a form-based upload, we'll create a form and submit it
+    // The database parameter (db=999) means all databases
+    // Hideframe=1 hides the frame around results
+    
+    // Create a form with the image data
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "https://saucenao.com/search.php";
+    form.target = "_blank"; // Open in new tab
+    form.enctype = "multipart/form-data";
+    form.style.display = "none";
+
+    // Add database parameter (999 = all databases)
+    const dbParam = document.createElement("input");
+    dbParam.type = "hidden";
+    dbParam.name = "db";
+    dbParam.value = "999";
+    form.appendChild(dbParam);
+
+    // Add hide parameter
+    const hideParam = document.createElement("input");
+    hideParam.type = "hidden";
+    hideParam.name = "hide";
+    hideParam.value = "1";
+    form.appendChild(hideParam);
+
+    // Add the image file
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.name = "file";
+    
+    // Convert base64 to blob for file input
+    const response = await fetch(base64Image);
+    const blob = await response.blob();
+    const file = new File([blob], fileName, { type: blob.type });
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    fileInput.files = dataTransfer.files;
+    
+    form.appendChild(fileInput);
+
+    // Add form to document and submit
+    document.body.appendChild(form);
+    form.submit();
+    
+    // Clean up
+    document.body.removeChild(form);
+}
+
+/* ------ Hide/Show Search Engines and Image Search ------ */
+
+// Migrate old settings to new format
+function migrateEngineSettings() {
+    const oldKeys = [
+        { oldKey: "hideGoogleEngine", newKey: "showGoogleEngine" },
+        { oldKey: "hideDuckEngine", newKey: "showDuckEngine" },
+        { oldKey: "hideBingEngine", newKey: "showBingEngine" },
+        { oldKey: "hideBraveEngine", newKey: "showBraveEngine" },
+        { oldKey: "hideYoutubeEngine", newKey: "showYoutubeEngine" },
+        { oldKey: "hideImagesEngine", newKey: "showImagesEngine" },
+        { oldKey: "hideRedditEngine", newKey: "showRedditEngine" },
+        { oldKey: "hideWikipediaEngine", newKey: "showWikipediaEngine" },
+        { oldKey: "hideQuoraEngine", newKey: "showQuoraEngine" }
+    ];
+
+    oldKeys.forEach(({ oldKey, newKey }) => {
+        const oldValue = localStorage.getItem(oldKey);
+        if (oldValue !== null) {
+            // Migrate: old "true" means hide, so new "false" = hide
+            const newValue = oldValue === "false" ? "true" : "false";
+            localStorage.setItem(newKey, newValue);
+            localStorage.removeItem(oldKey);
+        }
+    });
+}
+
+function initSearchEngineVisibility() {
+    // Migrate old settings if any
+    migrateEngineSettings();
+
+    const imageSearchIcon = document.getElementById("imageSearchIcon");
+    const imageSearchCheckbox = document.getElementById("imageSearchCheckbox");
+
+    // Collapsible search engines section
+    const searchEnginesHeader = document.getElementById("searchEnginesHeader");
+    const searchEnginesContent = document.getElementById("searchEnginesContent");
+    const searchEnginesContainer = searchEnginesHeader?.closest(".sectionInnerCollapsible");
+
+    if (searchEnginesHeader && searchEnginesContainer) {
+        searchEnginesHeader.addEventListener("click", () => {
+            searchEnginesContainer.classList.toggle("expanded");
+        });
+    }
+
+    // Image Search toggle
+    if (imageSearchIcon && imageSearchCheckbox) {
+        const storedImageSearch = localStorage.getItem("showImageSearch");
+        if (storedImageSearch === "false") {
+            imageSearchIcon.style.display = "none";
+            imageSearchCheckbox.checked = false;
+        } else {
+            imageSearchIcon.style.display = "flex";
+            imageSearchCheckbox.checked = true;
+            localStorage.setItem("showImageSearch", "true");
+        }
+
+        imageSearchCheckbox.addEventListener("change", (e) => {
+            if (e.target.checked) {
+                imageSearchIcon.style.display = "flex";
+                localStorage.setItem("showImageSearch", "true");
+            } else {
+                imageSearchIcon.style.display = "none";
+                localStorage.setItem("showImageSearch", "false");
+            }
+        });
+    }
+
+    // All search engines toggles - using "show" semantics
+    const engineConfigs = [
+        { id: "hideGoogleEngineCheckbox", key: "showGoogleEngine", value: "engine1" },
+        { id: "hideDuckEngineCheckbox", key: "showDuckEngine", value: "engine2" },
+        { id: "hideBingEngineCheckbox", key: "showBingEngine", value: "engine3" },
+        { id: "hideBraveEngineCheckbox", key: "showBraveEngine", value: "engine4" },
+        { id: "hideYoutubeEngineCheckbox", key: "showYoutubeEngine", value: "engine5" },
+        { id: "hideImagesEngineCheckbox", key: "showImagesEngine", value: "engine6" },
+        { id: "hideRedditEngineCheckbox", key: "showRedditEngine", value: "engine7" },
+        { id: "hideWikipediaEngineCheckbox", key: "showWikipediaEngine", value: "engine8" },
+        { id: "hideQuoraEngineCheckbox", key: "showQuoraEngine", value: "engine9" }
+    ];
+
+    engineConfigs.forEach(config => {
+        const checkbox = document.getElementById(config.id);
+        if (checkbox) {
+            const storedValue = localStorage.getItem(config.key);
+            const shouldShow = storedValue !== "false";
+            checkbox.checked = shouldShow;
+
+            checkbox.addEventListener("change", (e) => {
+                localStorage.setItem(config.key, e.target.checked);
+                // Re-toggle search engines to apply the visibility change
+                const currentMode = localStorage.getItem("activeSearchMode") || "search-with";
+                toggleSearchEngines(currentMode);
+            });
+        }
+    });
+}
+
+// Initialize on load
+document.addEventListener("DOMContentLoaded", initSearchEngineVisibility);

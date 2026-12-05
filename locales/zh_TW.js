@@ -28,6 +28,21 @@ const zh_TW = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "維基百科",
     "quoraEngine": "Quora",
+    "showImageSearch": "圖片搜尋",
+    "showImageSearchInfo": "顯示圖片搜尋按鈕",
+    "searchEnginesTitle": "搜尋引擎",
+    "searchEnginesInfo": "顯示或隱藏搜尋引擎",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "圖片",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "維基百科",
+    "hideQuoraEngine": "Quora",
+    "linuxdoEngine": "Linux DO",
+    "bilibiliEngine": "嗶哩嗶哩",
 
     // Body - Left Section
     // Greeting
@@ -123,6 +138,7 @@ const zh_TW = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI 工具",
@@ -224,6 +240,10 @@ const zh_TW = {
 
     // Wallpaper
     "uploadWallpaperText": "上傳桌布",
+    "blurStrengthTitle": "模糊強度",
+    "adjustBlurStrengthDesc": "調整桌布模糊強度",
+    "brightnessTitle": "亮度",
+    "adjustBrightnessDesc": "調整桌布亮度",
     "opacityTitle": "透明度",
     "adjustOpacityDesc": "調整介面透明度",
 

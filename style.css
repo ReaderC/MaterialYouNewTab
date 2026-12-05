@@ -25,6 +25,10 @@
 	/* Default font */
 	--main-font-family: "poppins", "Poppins", sans-serif;
 
+	/* Wallpaper settings (user) */
+	--wallpaper-brightness: 100%;
+	--wallpaper-blur: 15px;
+
 	/* 🔵🔵🔵 */
 	/* ⚠️ Please don't change the color value or names for Blue (if ? modifying code would be difficult */
 	--bg-color-blue: #bbd6fd;
@@ -213,6 +217,52 @@ body {
 	background-attachment: fixed;
 	height: 100%; /* Ensure the image fits the viewport height */
 	margin: 0;
+	transition: filter 0.3s ease;
+}
+
+/* Wallpaper blur effect */
+html.wallpaper-blurred-preload body,
+body.wallpaper-blurred {
+	--bg-image: var(--bg-image, none);
+	--wallpaper-blur: 15px;
+	--wallpaper-brightness: 100%;
+	background-color: transparent;
+	background-image: none;
+}
+
+/* Temporarily disable settings page blur while adjusting sliders */
+body.blur-temp-disabled .menuBar {
+	backdrop-filter: none !important;
+}
+
+/* Apply brightness to wallpaper background even without blur */
+body[data-bg="wallpaper"] {
+	background-color: transparent;
+}
+
+body[data-bg="wallpaper"]::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image: var(--bg-image, none);
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-attachment: fixed;
+	z-index: -1;
+	pointer-events: none;
+}
+
+body.wallpaper-blurred::before {
+	filter: blur(var(--wallpaper-blur, 15px)) brightness(var(--wallpaper-brightness, 100%));
+	transform: scale(1.1);
+}
+
+body[data-bg="wallpaper"]:not(.wallpaper-blurred)::before {
+	filter: brightness(var(--wallpaper-brightness, 100%));
 }
 
 /* Early-paint dark mode: applied by preload.js before deferred scripts run.
@@ -3410,6 +3460,74 @@ body[data-bg="wallpaper"] .aiModeIcon::before {
 
 /* ---------End of .aiModeIcon------------- */
 
+/* --------- .imageSearchIcon------------- */
+
+.imageSearchIcon {
+	width: 40px;
+	height: 40px;
+	margin-inline-end: 10px;
+	display: flex;
+	align-items: center;
+	position: relative;
+	justify-content: center;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	border-radius: 50%;
+	padding: 3px;
+	box-sizing: border-box;
+	background-color: var(--whitishColor-blue);
+	border: 2px solid transparent;
+}
+
+body[data-bg="wallpaper"] .imageSearchIcon {
+	background-color: color-mix(
+		in srgb,
+		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		transparent
+	);
+}
+
+.theme-transition .imageSearchIcon {
+	transition: all 0.5s;
+}
+
+.imageSearchIcon::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
+	border-radius: 50%;
+	border: 2px solid transparent;
+}
+
+.imageSearchIcon:hover::after {
+	border-inline-start: 2px dotted var(--darkColor-blue);
+	border-inline-end: 2px solid var(--darkColor-blue);
+	border-top: 2px dashed var(--darkerColor-blue);
+	border-bottom: 2px dashed var(--darkerColor-blue);
+	animation: micAnimation 1s ease-in-out infinite;
+	transition: all 0.5s ease-in-out;
+}
+
+@keyframes imageSearchAnimation {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	37% {
+		transform: rotate(-20deg);
+	}
+
+	69% {
+		transform: rotate(20deg);
+	}
+
+	100% {
+		transform: rotate(0deg);
+	}
+}
+
+/* ---------End of .imageSearchIcon------------- */
+
 #enterBtn {
 	height: 40px;
 	border-radius: 100px;
@@ -3708,6 +3826,11 @@ body[data-bg="wallpaper"] .authorWrapper {
 	overflow: scroll;
 	scrollbar-width: none;
 	margin: auto;
+	transition: transform 400ms var(--md-motion-ease);
+}
+
+#shortcuts-section.ai-tools-expanded {
+	transform: translateY(-80px);
 }
 
 @media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1050px) {
@@ -4256,7 +4379,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	color: var(--textColorDark-blue);
 	border-radius: var(--round);
 	padding: 30px 35px;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
 	z-index: 1001;
 	width: 400px;
 }
@@ -4267,6 +4390,16 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	align-items: center;
 	font-size: 1.1rem;
 	opacity: 0.96;
+	margin-bottom: 8px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--accentLightTint-blue);
+}
+
+.ai-settings-modal .ai-modal-header h3 {
+	margin: 0;
+	font-weight: 600;
+	font-size: 1.25rem;
+	color: var(--textColorDark-blue);
 }
 
 .ai-settings-modal .ai-close-button {
@@ -4571,6 +4704,14 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 .ai-settings-modal .ai-reset-button:hover,
 .ai-settings-modal .ai-save-button:hover {
 	background: var(--darkerColor-blue);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
+}
+
+.ai-settings-modal .ai-reset-button:active,
+.ai-settings-modal .ai-save-button:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 #editBookmarkModal #cancelBookmarkEdit,
@@ -4606,14 +4747,15 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	transition: all 0.2s var(--md-motion-ease);
 }
 
-#aiToolsForm .ai-tool-reorder button:hover {
+#aiToolsForm .ai-tool-reorder button:hover:not(:disabled) {
 	color: var(--darkerColor-blue);
 	border-color: color-mix(in srgb, var(--darkColor-blue) 50%, transparent);
 }
 
-#aiToolsForm .ai-tool-reorder button:active {
+#aiToolsForm .ai-tool-reorder button:active:not(:disabled) {
 	transform: scale(0.95);
 }
 
@@ -4625,6 +4767,21 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 #aiToolsForm .ai-tool-reorder button:disabled:hover {
 	color: var(--darkColor-blue);
 	transform: none;
+	background: color-mix(in srgb, var(--whitishColor-blue) 60%, transparent);
+}
+
+/* Drag and drop styles */
+#aiToolsForm .ai-tool-option {
+	cursor: grab;
+}
+
+#aiToolsForm .ai-tool-option:active {
+	cursor: grabbing;
+}
+
+#aiToolsForm .ai-tool-option.dragging {
+	opacity: 0.5;
+	background: var(--accentLightTint-blue);
 }
 
 /* Animation classes for reordering */
@@ -4632,14 +4789,14 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	position: relative;
 	z-index: 10;
 	transform: translateY(calc(-1 * var(--move-distance)));
-	transition: transform 0.3s var(--md-motion-ease);
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .reorder-animate-down {
 	position: relative;
 	z-index: 5;
 	transform: translateY(var(--move-distance));
-	transition: transform 0.3s var(--md-motion-ease);
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Disabled reset button styling */
@@ -5148,6 +5305,69 @@ input:checked + .toggle:before {
 	transition:
 		border-bottom-color 0.15s ease,
 		border-bottom-width 0s 0s;
+}
+
+/* Collapsible Search Engines */
+.sectionInnerCollapsible {
+	background-color: rgba(255, 255, 255, 0.9);
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 60%, white);
+	border-radius: 16px;
+	margin-top: 10px;
+	overflow: hidden;
+}
+
+.sectionInnerCollapsible.searchEnginesList {
+	margin-top: 0;
+	margin-bottom: 10px;
+	background-color: transparent;
+}
+
+.sectionInnerCollapsible .collapsibleHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	cursor: pointer;
+}
+
+.sectionInnerCollapsible .collapsibleHeader .texts {
+	flex: 1;
+}
+
+.sectionInnerCollapsible .collapsibleHeader .sectionChevron {
+	width: 10px;
+	height: 10px;
+	border-right: 3px solid var(--textColorDark-blue);
+	border-bottom: 3px solid var(--textColorDark-blue);
+	transform: rotate(45deg) translate(-3px, -2px);
+	transition: transform 0.25s var(--md-motion-ease);
+}
+
+.sectionInnerCollapsible.expanded .collapsibleHeader .sectionChevron {
+	transform: rotate(-135deg) translateY(-3px);
+}
+
+.sectionInnerCollapsible .collapsibleContent {
+	max-height: 0;
+	opacity: 0;
+	overflow: hidden;
+	transition: max-height 0.3s cubic-bezier(0.2, 0, 0, 1),
+		opacity 0.2s var(--md-motion-ease);
+}
+
+.sectionInnerCollapsible.expanded .collapsibleContent {
+	max-height: 600px;
+	opacity: 1;
+}
+
+.sectionInnerCollapsible .collapsibleContent .ttcont {
+	margin: 0;
+	padding: 14px 16px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sectionInnerCollapsible .collapsibleContent .ttcont:last-child {
+	border-bottom: none;
 }
 
 /* Collapse */
@@ -7815,3 +8035,154 @@ body[data-bg="wallpaper"] .dropdown-content {
 	}
 }
 /* ----------------- End of Custom select ----------------- */
+
+/* ============================================================
+   User additions: wallpaper blur/brightness controls
+   ============================================================ */
+/* Blur Strength Bar Control */
+.blurStrengthBarControl {
+	opacity: 0;
+	transform: translateY(20px);
+	pointer-events: none;
+	position: relative;
+	height: auto;
+	max-height: 0;
+	overflow: hidden;
+	transition: opacity 0.3s ease, transform 0.5s ease, max-height 0.4s ease;
+}
+
+body[data-bg="wallpaper"] .blurStrengthBarControl {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+	max-height: 150px;
+	overflow: hidden;
+	margin-top: 15px;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Brightness Bar Control */
+.brightnessBarControl {
+	opacity: 0;
+	transform: translateY(20px);
+	pointer-events: none;
+	position: relative;
+	height: auto;
+	max-height: 0;
+	overflow: hidden;
+	transition: opacity 0.3s ease, transform 0.5s ease, max-height 0.4s ease;
+}
+
+body[data-bg="wallpaper"] .brightnessBarControl {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+	max-height: 150px;
+	overflow: hidden;
+	margin-top: 15px;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Wallpaper Controls (blur toggle below upload) */
+.wallpaperControls {
+	margin-top: 10px;
+	display: flex;
+	justify-content: flex-start;
+}
+
+/* Blur Strength Bar */
+.blurStrengthBar,
+.brightnessBar {
+	border-radius: 20px;
+	height: 40px;
+	width: 100%;
+	margin-bottom: 20px;
+	position: relative;
+}
+
+.blurStrengthBar {
+	margin: 8px 0 0;
+	cursor: grab;
+}
+
+.brightnessBar {
+	margin: 8px 0 0;
+	cursor: grab;
+}
+
+.blurStrengthBar .thinLine,
+.brightnessBar .thinLine {
+	position: absolute;
+	width: calc(100% - 60px);
+	background-color: var(--whitishColor-blue);
+	height: 6px;
+	border-radius: 10px;
+	top: 0;
+	bottom: 0;
+	margin: auto;
+}
+
+.blurStrengthBar .thinLine,
+.brightnessBar .thinLine {
+	width: 100%;
+}
+
+.blurStrengthBar .blurStrengthSlider,
+.brightnessBar .brightnessSlider {
+	height: 100%;
+	width: 50%;
+	min-width: 20%;
+	background-color: var(--darkColor-blue);
+	border-radius: 100px;
+	position: absolute;
+}
+
+#blurStrengthLevel,
+#brightnessLevel {
+	color: var(--whitishColor-blue);
+	width: fit-content;
+	position: absolute;
+	bottom: 0;
+	top: 0;
+	margin: auto;
+	inset-inline-start: 20px;
+	height: fit-content;
+	font-size: 1rem;
+}
+
+#blurStrengthTextContainer,
+#brightnessTextContainer {
+	border-bottom: 0;
+	padding: 8px 4px 6px;
+}
+/* End of _____________________- */
+
+.blurButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+	border: none;
+	border-radius: 26px;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	transition: background-color 0.3s, color 0.3s;
+	padding: 10px 12px;
+	font-size: 0.95rem;
+}
+
+.blurButton:hover {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+}
+
+.blurButton:active {
+	background-color: var(--darkerColor-blue);
+}
+
+.blurButton.active {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+}

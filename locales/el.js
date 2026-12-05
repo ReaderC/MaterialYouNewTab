@@ -102,6 +102,7 @@ const el = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Εργαλεία AI",
@@ -192,6 +193,10 @@ const el = {
 
     // Wallpaper
     "uploadWallpaperText": "Μεταφόρτωση Ταπετσαρίας",
+    "blurStrengthTitle": "Ένταση θόλωσης",
+    "adjustBlurStrengthDesc": "Προσαρμογή θόλωσης ταπετσαρίας",
+    "brightnessTitle": "Φωτεινότητα",
+    "adjustBrightnessDesc": "Προσαρμογή φωτεινότητας ταπετσαρίας",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Θα θέλατε να ορίσετε μια νέα εικόνα ως ταπετσαρία σας για σήμερα;",

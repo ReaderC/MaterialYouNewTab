@@ -28,6 +28,19 @@ const ru = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Википедия",
     "quoraEngine": "Quora",
+    "showImageSearch": "Поиск изображений",
+    "showImageSearchInfo": "Показать кнопку поиска изображений",
+    "searchEnginesTitle": "Поисковые системы",
+    "searchEnginesInfo": "Показать или скрыть поисковые системы",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "Картинки",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
 
     // Body - Left Section
     // Greeting
@@ -123,6 +136,7 @@ const ru = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Нейросети",
@@ -224,6 +238,10 @@ const ru = {
 
     // Wallpaper
     "uploadWallpaperText": "Загрузить обои",
+    "blurStrengthTitle": "Интенсивность размытия",
+    "adjustBlurStrengthDesc": "Настройка размытия обоев",
+    "brightnessTitle": "Яркость",
+    "adjustBrightnessDesc": "Настройка яркости обоев",
     "opacityTitle": "Прозрачность",
     "adjustOpacityDesc": "Настройка прозрачности интерфейса",
 

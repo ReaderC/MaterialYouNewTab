@@ -163,6 +163,7 @@ const cs = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI nástroje",
@@ -275,6 +276,10 @@ const cs = {
 
     // Wallpaper
     "uploadWallpaperText": "Nahrát tapetu",
+    "blurStrengthTitle": "Intenzita rozostření",
+    "adjustBlurStrengthDesc": "Upraví rozostření tapety",
+    "brightnessTitle": "Jas",
+    "adjustBrightnessDesc": "Upraví jas tapety",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
 

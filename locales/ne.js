@@ -76,6 +76,7 @@ const ne = {
     "claude": "Claude",
     "perplexity": "Perplexity",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI उपकरणहरू",

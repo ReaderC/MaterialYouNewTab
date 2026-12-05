@@ -123,6 +123,7 @@ const uk = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "ШІ Інструменти",
@@ -224,6 +225,10 @@ const uk = {
 
     // Wallpaper
     "uploadWallpaperText": "Завантажити шпалери",
+    "blurStrengthTitle": "Інтенсивність розмиття",
+    "adjustBlurStrengthDesc": "Налаштування розмиття шпалер",
+    "brightnessTitle": "Яскравість",
+    "adjustBrightnessDesc": "Налаштування яскравості шпалер",
     "opacityTitle": "Прозорість",
     "adjustOpacityDesc": "Налаштування прозорості інтерфейсу",
 

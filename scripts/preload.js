@@ -124,3 +124,11 @@
         }
     }
 })();
+
+    // --- Wallpaper Blur Preload (moved from an inline <script> in index.html;
+    // MV3 CSP refuses inline scripts on extension pages) ---
+    try {
+        if (localStorage.getItem("wallpaperBlurred") === "true") {
+            root.classList.add("wallpaper-blurred-preload");
+        }
+    } catch (e) { }

@@ -101,6 +101,7 @@ const ta = {
     "perplexity": "பெர்ப்லெக்சிடி",
     "deepseek": "டீப்சீக்",
     "metaAI": "மெட்டா ஏஐ",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "செஅ கருவிகள்",
@@ -191,6 +192,10 @@ const ta = {
 
     // Wallpaper
     "uploadWallpaperText": "பின்படத்தை பதிவேற்று",
+    "blurStrengthTitle": "மங்கல் வலிமை",
+    "adjustBlurStrengthDesc": "பின்பட மங்கலை சரிசெய்",
+    "brightnessTitle": "ஒளி",
+    "adjustBrightnessDesc": "பின்பட ஒளியை சரிசெய்",
     "opacityTitle": "ஒளிபுகாநிலை",
     "adjustOpacityDesc": "இடைமுக வெளிப்படைத்தன்மையை சரிசெய்",
 

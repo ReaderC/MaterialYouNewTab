@@ -123,6 +123,7 @@ const pt = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Ferramentas de IA",
@@ -226,6 +227,10 @@ const pt = {
 
     // Wallpaper
     "uploadWallpaperText": "Enviar Papel de Parede",
+    "blurStrengthTitle": "Intensidade do desfoque",
+    "adjustBlurStrengthDesc": "Ajustar desfoque do papel de parede",
+    "brightnessTitle": "Brilho",
+    "adjustBrightnessDesc": "Ajustar brilho do papel de parede",
     "opacityTitle": "Opacidade",
     "adjustOpacityDesc": "Ajustar a transparência da interface",
 

@@ -58,6 +58,7 @@ const az = {
     "claude": "Claude",
     "perplexity": "Perplexity",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI Alətləri",
@@ -115,6 +116,10 @@ const az = {
 
     // Wallpaper
     "uploadWallpaperText": "Divar kağızı yükləyin",
+    "blurStrengthTitle": "Bulandırma gücü",
+    "adjustBlurStrengthDesc": "Divar kağızı bulandırmasını tənzimləyin",
+    "brightnessTitle": "Parlaqlıq",
+    "adjustBrightnessDesc": "Divar kağızı parlaqlığını tənzimləyin",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Gün üçün divar kağızı olaraq yeni bir şəkil təyin etmək istərdinizmi?",

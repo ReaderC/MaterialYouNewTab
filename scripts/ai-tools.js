@@ -15,7 +15,14 @@ const aiToolsRaw = [
     { id: "copilot", visible: true, order: 4 },
     { id: "perplexity", visible: false, order: 5 },
     { id: "grok", visible: false, order: 6 },
-    { id: "metaAI", visible: false, order: 7 }
+    { id: "metaAI", visible: false, order: 7 },
+    { id: "museAI", visible: true, order: 8 },
+    { id: "qwen", visible: false, order: 9 },
+    { id: "firefly", visible: false, order: 10 },
+    // Chinese AI Tools
+    { id: "kimi", visible: true, order: 11 },
+    { id: "doubao", visible: true, order: 12 },
+    { id: "minimax", visible: true, order: 13 }
 ];
 // Translations for AI tools
 const aiTools = aiToolsRaw.map(tool => ({
@@ -25,6 +32,7 @@ const aiTools = aiToolsRaw.map(tool => ({
 
 // DOM Elements
 const aiToolName = document.getElementById("toolsCont");
+const shortcutsSection = document.getElementById("shortcuts-section");
 const shortcuts = document.getElementById("shortcutsContainer");
 const aiToolsIcon = document.getElementById("aiToolsIcon");
 const aiToolsSettingsModal = document.getElementById("aiToolsSettingsModal");
@@ -100,23 +108,36 @@ function animateReorder(element1, element2, direction) {
 
         // Complete animation
         setTimeout(() => {
-            // Perform DOM swap
+            // Disable transition before removing classes (prevents flicker)
+            element1.style.transition = "none";
+            element2.style.transition = "none";
+
+            // Remove animation classes while transition is disabled
+            element1.classList.remove("reorder-animate-up", "reorder-animate-down");
+            element2.classList.remove("reorder-animate-up", "reorder-animate-down");
+            element1.style.removeProperty("--move-distance");
+            element2.style.removeProperty("--move-distance");
+
+            // Force reflow
+            void element1.offsetHeight;
+            void element2.offsetHeight;
+
+            // Restore transition and perform DOM swap
+            element1.style.transition = "";
+            element2.style.transition = "";
+
             if (direction === "up") {
                 aiToolsForm.insertBefore(element1, element2);
             } else {
                 aiToolsForm.insertBefore(element2, element1);
             }
 
-            // Clean up
-            [element1, element2].forEach(el => {
-                el.classList.remove("reorder-animate-up", "reorder-animate-down");
-                el.style.removeProperty("--move-distance");
-                el.style.pointerEvents = "";
-            });
+            element1.style.pointerEvents = "";
+            element2.style.pointerEvents = "";
 
             updateReorderButtonStates();
             resolve();
-        }, 300);
+        }, 250);
     });
 }
 
@@ -273,6 +294,7 @@ function createToolOption(toolId, isVisible) {
     const toolOption = document.createElement("div");
     toolOption.className = "ai-tool-option";
     toolOption.dataset.toolId = toolId;
+    toolOption.draggable = true;
     toolOption.innerHTML = `
         <div class="ai-tool-controls">
             <input type="checkbox">
@@ -282,8 +304,10 @@ function createToolOption(toolId, isVisible) {
             ${isCustom ? `
             <button type="button" class="tool-edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="14" height="14"><path fill="currentColor" d="m95 334 89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 0 0-14 0L95 321c-4 4-4 10 0 13zM361 57a10 10 0 0 0 0 14l88 88c4 4 10 4 14 0l25-25a38 38 0 0 0 0-55l-47-47a40 40 0 0 0-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 0 0-5 9z"/></svg></button>
             <button type="button" class="tool-delete"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>` : ""}
+            <button type="button" class="reorder-top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12.707 4.293a1 1 0 0 0-1.414 0l-6 6A1 1 0 0 0 6.707 11.7L12 6.414l5.293 5.293a1 1 0 0 0 1.414-1.414zM12.707 11.293a1 1 0 0 0-1.414 0l-6 6A1 1 0 0 0 6.707 18.7L12 13.414l5.293 5.293a1 1 0 0 0 1.414-1.414z"/></svg></button>
             <button type="button" class="reorder-up"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M10.974 8.192a1.465 1.465 0 0 1 2.07 0l5.527 5.524a1.465 1.465 0 1 1-2.073 2.072l-4.49-4.488-4.488 4.49a1.465 1.465 0 1 1-2.073-2.072Z"/></svg></button>
             <button type="button" class="reorder-down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.047 15.809a1.47 1.47 0 0 1-2.076 0l-5.54-5.54a1.47 1.47 0 1 1 2.077-2.076l4.501 4.5 4.501-4.5a1.469 1.469 0 0 1 2.078 2.076l-5.54 5.54z"/></svg></button>
+            <button type="button" class="reorder-bottom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.293 19.707a1 1 0 0 0 1.414 0l6-6a1 1 0 0 0-1.414-1.414L12 17.586l-5.293-5.293a1 1 0 0 0-1.414 1.414zM11.293 12.707a1 1 0 0 0 1.414 0l6-6a1 1 0 0 0-1.414-1.414L12 10.586 6.707 5.293a1 1 0 0 0-1.414 1.414z"/></svg></button>
         </div>
     `;
     // Set from the DOM (not the template) so the id is never parsed as HTML
@@ -320,7 +344,19 @@ async function handleAIToolsFormClick(event) {
 
     const toolId = toolOption.dataset.toolId;
 
-    if (button.classList.contains("tool-edit")) {
+    if (button.classList.contains("reorder-top") || button.classList.contains("reorder-bottom")) {
+        if (isReordering) return;
+        isReordering = true;
+        try {
+            if (button.classList.contains("reorder-top")) {
+                await moveToTop(toolOption);
+            } else {
+                await moveToBottom(toolOption);
+            }
+        } finally {
+            isReordering = false;
+        }
+    } else if (button.classList.contains("tool-edit")) {
         openAIToolEditor(toolId);
     } else if (button.classList.contains("tool-delete")) {
         customToolsDraft = customToolsDraft.filter(t => t.id !== toolId);
@@ -342,6 +378,117 @@ async function handleAIToolsFormClick(event) {
             isReordering = false;
         }
     }
+}
+
+// Move item to top with animation
+async function moveToTop(toolOption) {
+    const firstOption = aiToolsForm.querySelector(".ai-tool-option");
+    if (!firstOption || toolOption === firstOption) return;
+
+    const checkbox = toolOption.querySelector('input[type="checkbox"]');
+    if (checkbox) checkbox.classList.add("no-anim");
+
+    toolOption.style.transition = "none";
+    aiToolsForm.insertBefore(toolOption, firstOption);
+    toolOption.style.opacity = "0";
+    toolOption.style.transform = "translateY(-10px)";
+    
+    requestAnimationFrame(() => {
+        toolOption.style.transition = "opacity 0.2s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)";
+        toolOption.style.opacity = "1";
+        toolOption.style.transform = "translateY(0)";
+        setTimeout(() => {
+            toolOption.style.removeProperty("transition");
+            toolOption.style.removeProperty("opacity");
+            toolOption.style.removeProperty("transform");
+            updateReorderButtonStates();
+        }, 250);
+    });
+
+    if (checkbox) checkbox.classList.remove("no-anim");
+}
+
+// Move item to bottom with animation
+async function moveToBottom(toolOption) {
+    const lastOption = aiToolsForm.querySelector(".ai-tool-option:last-child");
+    if (!lastOption || toolOption === lastOption) return;
+
+    const checkbox = toolOption.querySelector('input[type="checkbox"]');
+    if (checkbox) checkbox.classList.add("no-anim");
+
+    const allOptions = Array.from(aiToolsForm.querySelectorAll(".ai-tool-option"));
+    const currentIndex = allOptions.indexOf(toolOption);
+    const itemsAfter = allOptions.slice(currentIndex + 1);
+    
+    if (itemsAfter.length > 0) {
+        toolOption.style.transition = "none";
+        const distance = itemsAfter.reduce((sum, el) => sum + el.offsetHeight + 10, 0);
+        aiToolsForm.appendChild(toolOption);
+        toolOption.style.opacity = "0";
+        toolOption.style.transform = `translateY(${distance}px)`;
+        
+        requestAnimationFrame(() => {
+            toolOption.style.transition = "opacity 0.2s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1)";
+            toolOption.style.opacity = "1";
+            toolOption.style.transform = "translateY(0)";
+            setTimeout(() => {
+                toolOption.style.removeProperty("transition");
+                toolOption.style.removeProperty("opacity");
+                toolOption.style.removeProperty("transform");
+                updateReorderButtonStates();
+            }, 250);
+        });
+    }
+
+    if (checkbox) checkbox.classList.remove("no-anim");
+}
+
+// Setup drag and drop
+function setupDragAndDrop() {
+    let draggedItem = null;
+
+    aiToolsForm.addEventListener("dragstart", (e) => {
+        draggedItem = e.target.closest(".ai-tool-option");
+        if (draggedItem) {
+            draggedItem.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+        }
+    });
+
+    aiToolsForm.addEventListener("dragend", (e) => {
+        if (draggedItem) {
+            draggedItem.classList.remove("dragging");
+            draggedItem = null;
+        }
+    });
+
+    aiToolsForm.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        const target = e.target.closest(".ai-tool-option");
+        if (target && target !== draggedItem) {
+            const rect = target.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            if (e.clientY < midY) {
+                aiToolsForm.insertBefore(draggedItem, target);
+            } else {
+                aiToolsForm.insertBefore(draggedItem, target.nextSibling);
+            }
+        }
+    });
+
+    aiToolsForm.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (draggedItem) {
+            const checkboxes = aiToolsForm.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.classList.add("no-anim"));
+            setTimeout(() => {
+                checkboxes.forEach(cb => cb.classList.remove("no-anim"));
+                updateReorderButtonStates();
+            }, 50);
+            draggedItem.classList.remove("dragging");
+            draggedItem = null;
+        }
+    });
 }
 
 function updateAddToolButtonState() {
@@ -545,6 +692,9 @@ function toggleAITools(event) {
 
         delete aiToolsCont.dataset.open;
         aiToolName.classList.remove("show-shortcut-numbers");
+
+        // Move shortcuts back down
+        shortcutsSection.classList.remove("ai-tools-expanded");
         aiToolName.style.opacity = "0";
         aiToolName.style.gap = "0";
         aiToolName.style.transform = "translateX(-100%)";
@@ -554,8 +704,13 @@ function toggleAITools(event) {
             isAIToolsTransitioning = false;
         }, 500);
     } else {
-        // Show AI Tool panel
-        shortcuts.style.display = "none";
+        // Show AI Tool panel - keep shortcuts visible but moved up
+        shortcutsSection.classList.add("ai-tools-expanded");
+
+        // Only hide shortcuts container if shortcuts are disabled
+        if (!shortcutsCheckbox.checked) {
+            shortcuts.style.display = "none";
+        }
         aiToolName.style.display = "flex";
         aiToolsCont.dataset.open = "true";
 
@@ -689,6 +844,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Edit, delete and reorder buttons
     aiToolsForm.addEventListener("click", handleAIToolsFormClick);
+    setupDragAndDrop();
 
     // Add/edit custom tool form
     aiToolAddBtn.addEventListener("click", () => openAIToolEditor());

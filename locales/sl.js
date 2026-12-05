@@ -75,6 +75,7 @@ const sl = {
     "claude": "Claude",
     "perplexity": "Perplexity",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI orodja",
@@ -141,6 +142,10 @@ const sl = {
 
     // Wallpaper
     "uploadWallpaperText": "Naloži ozadje",
+    "blurStrengthTitle": "Moč zameglitve",
+    "adjustBlurStrengthDesc": "Prilagodite zameglitev ozadja",
+    "brightnessTitle": "Svetlost",
+    "adjustBrightnessDesc": "Prilagodite svetlost ozadja",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Ali želite nastaviti novo sliko kot ozadje danes?",

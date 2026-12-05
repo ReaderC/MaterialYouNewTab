@@ -8,6 +8,17 @@
 
 
 // -------------------------- Wallpaper -----------------------------
+// Apply blur state immediately when script loads (synchronous to prevent flash)
+(function() {
+    if (typeof document === 'undefined') return;
+    const body = document.body || document.querySelector('body');
+    const savedBlurState = localStorage.getItem("wallpaperBlurred");
+    if (savedBlurState === "true" && body) {
+        body.classList.add("wallpaper-blurred");
+        document.documentElement.classList.add("wallpaper-blurred-preload");
+    }
+})();
+
 const dbName = "ImageDB";
 const storeName = "backgroundImages";
 const timestampKey = "lastUpdateTime"; // Key to store last update time
@@ -22,6 +33,7 @@ function setBackground(blob) {
     currentBgUrl = newUrl;
     document.body.style.setProperty("--bg-image", `url(${newUrl})`);
     toggleBackgroundType(true);
+    loadBlurState();
     if (previousUrl) {
         URL.revokeObjectURL(previousUrl);
     }
@@ -189,6 +201,201 @@ document.getElementById("clearImage").addEventListener("click", async function (
 });
 
 document.getElementById("randomImageTrigger").addEventListener("click", applyRandomImage);
+
+// Wallpaper Blur Functionality
+const blurToggleButton = document.getElementById("wallpaperBlurToggle");
+const blurToggleText = document.getElementById("blurToggleText");
+
+// Load saved blur state from localStorage
+function loadBlurState() {
+    const isBlurred = localStorage.getItem("wallpaperBlurred") === "true";
+    if (isBlurred) {
+        document.body.classList.add("wallpaper-blurred");
+        document.documentElement.classList.add("wallpaper-blurred-preload");
+        blurToggleButton.classList.add("active");
+    }
+    updateBlurButtonText();
+}
+
+// Save blur state to localStorage
+function saveBlurState(isBlurred) {
+    localStorage.setItem("wallpaperBlurred", isBlurred);
+}
+
+// Update blur button text based on current state
+function updateBlurButtonText() {
+    const isBlurred = document.body.classList.contains("wallpaper-blurred");
+    if (blurToggleText) {
+        blurToggleText.textContent = isBlurred
+            ? (translations[currentLanguage]?.blurOn || translations["en"]?.blurOn || "Blur On")
+            : (translations[currentLanguage]?.blurOff || translations["en"]?.blurOff || "Blur Off");
+    }
+}
+
+// Toggle blur effect
+function toggleWallpaperBlur() {
+    const isBlurred = document.body.classList.toggle("wallpaper-blurred");
+    document.documentElement.classList.toggle("wallpaper-blurred-preload", isBlurred);
+    blurToggleButton.classList.toggle("active", isBlurred);
+    saveBlurState(isBlurred);
+    updateBlurButtonText();
+}
+
+// Add event listener to blur toggle button
+if (blurToggleButton) {
+    blurToggleButton.addEventListener("click", toggleWallpaperBlur);
+}
+
+// ------------------------ Blur Strength Slider -------------------------
+const blurStrengthBar = document.querySelector(".blurStrengthBar");
+const blurStrengthSlider = document.getElementById("blurStrengthSlider");
+const blurStrengthLevel = document.getElementById("blurStrengthLevel");
+
+// Set blur strength slider position and update CSS variable
+function setBlurStrength(percentage) {
+    const posPercent = Math.min(100, Math.max(5, percentage));
+    blurStrengthSlider.style.width = `${posPercent}%`;
+    const blurValue = Math.round((posPercent / 100) * 30); // 0-30px range
+    blurStrengthLevel.textContent = `${blurValue}px`;
+    
+    // Apply blur to the wallpaper
+    document.body.style.setProperty("--wallpaper-blur", `${blurValue}px`);
+    localStorage.setItem("wallpaperBlurStrength", blurValue);
+}
+
+// Handle drag or click interaction on blur strength bar
+function handleBlurStrengthDrag(e) {
+    const clientX = e.type.startsWith("touch") ? e.touches[0].clientX : e.clientX;
+    const rect = blurStrengthBar.getBoundingClientRect();
+    let newPos = isRTL
+        ? rect.right - clientX
+        : clientX - rect.left;
+    newPos = Math.max(0, Math.min(rect.width, newPos));
+    const percentage = +((newPos / rect.width) * 100).toFixed(2);
+    setBlurStrength(percentage);
+}
+
+// Start listening for drag events
+function startBlurStrengthDrag() {
+    const onMove = e => handleBlurStrengthDrag(e);
+    const onEnd = () => {
+        ["mousemove", "touchmove"].forEach(evt => document.removeEventListener(evt, onMove));
+        ["mouseup", "touchend"].forEach(evt => document.removeEventListener(evt, onEnd));
+    };
+
+    ["mousemove", "touchmove"].forEach(evt => document.addEventListener(evt, onMove));
+    ["mouseup", "touchend"].forEach(evt => document.addEventListener(evt, onEnd));
+}
+
+// Click or touch on bar: move slider and enable drag
+if (blurStrengthBar) {
+    // Temporarily disable blur when adjusting strength
+    const disableBlurWhileDragging = (e) => {
+        e.preventDefault();
+        if (localStorage.getItem("wallpaperBlurred") === "true") {
+            document.body.classList.add("blur-temp-disabled");
+            document.documentElement.classList.remove("wallpaper-blurred-preload");
+        }
+        handleBlurStrengthDrag(e);
+        startBlurStrengthDrag();
+        
+        // Re-enable blur after dragging ends
+        const reenableBlur = () => {
+            document.body.classList.remove("blur-temp-disabled");
+            if (localStorage.getItem("wallpaperBlurred") === "true") {
+                document.documentElement.classList.add("wallpaper-blurred-preload");
+            }
+            document.removeEventListener("mouseup", reenableBlur);
+            document.removeEventListener("touchend", reenableBlur);
+        };
+        document.addEventListener("mouseup", reenableBlur);
+        document.addEventListener("touchend", reenableBlur);
+    };
+    
+    ["mousedown", "touchstart"].forEach(evt => {
+        blurStrengthBar.addEventListener(evt, disableBlurWhileDragging, { passive: false });
+    });
+
+    // Initialize with saved blur strength value or default to 15px (50%)
+    const savedBlurStrength = localStorage.getItem("wallpaperBlurStrength") || 15;
+    const defaultPercentage = (savedBlurStrength / 30) * 100;
+    setBlurStrength(defaultPercentage);
+}
+
+// ------------------------ Wallpaper Brightness Slider -------------------------
+const brightnessBar = document.querySelector(".brightnessBar");
+const brightnessSlider = document.getElementById("brightnessSlider");
+const brightnessLevel = document.getElementById("brightnessLevel");
+
+// Set brightness slider position and update CSS variable
+function setBrightness(percentage) {
+    const posPercent = Math.min(100, Math.max(30, percentage));
+    brightnessSlider.style.width = `${posPercent}%`;
+    brightnessLevel.textContent = `${Math.round(posPercent)}%`;
+    
+    // Apply brightness to the wallpaper
+    document.body.style.setProperty("--wallpaper-brightness", `${posPercent}%`);
+    localStorage.setItem("wallpaperBrightness", posPercent);
+}
+
+// Handle drag or click interaction on brightness bar
+function handleBrightnessDrag(e) {
+    const clientX = e.type.startsWith("touch") ? e.touches[0].clientX : e.clientX;
+    const rect = brightnessBar.getBoundingClientRect();
+    let newPos = isRTL
+        ? rect.right - clientX
+        : clientX - rect.left;
+    newPos = Math.max(0, Math.min(rect.width, newPos));
+    const percentage = +((newPos / rect.width) * 100).toFixed(2);
+    setBrightness(percentage);
+}
+
+// Start listening for drag events
+function startBrightnessDrag() {
+    const onMove = e => handleBrightnessDrag(e);
+    const onEnd = () => {
+        ["mousemove", "touchmove"].forEach(evt => document.removeEventListener(evt, onMove));
+        ["mouseup", "touchend"].forEach(evt => document.removeEventListener(evt, onEnd));
+    };
+
+    ["mousemove", "touchmove"].forEach(evt => document.addEventListener(evt, onMove));
+    ["mouseup", "touchend"].forEach(evt => document.addEventListener(evt, onEnd));
+}
+
+// Click or touch on bar: move slider and enable drag
+if (brightnessBar) {
+    // Temporarily disable blur when adjusting brightness
+    const disableBlurWhileDragging = (e) => {
+        e.preventDefault();
+        if (localStorage.getItem("wallpaperBlurred") === "true") {
+            document.body.classList.add("blur-temp-disabled");
+            document.documentElement.classList.remove("wallpaper-blurred-preload");
+        }
+        handleBrightnessDrag(e);
+        startBrightnessDrag();
+        
+        // Re-enable blur after dragging ends
+        const reenableBlur = () => {
+            document.body.classList.remove("blur-temp-disabled");
+            if (localStorage.getItem("wallpaperBlurred") === "true") {
+                document.documentElement.classList.add("wallpaper-blurred-preload");
+            }
+            document.removeEventListener("mouseup", reenableBlur);
+            document.removeEventListener("touchend", reenableBlur);
+        };
+        document.addEventListener("mouseup", reenableBlur);
+        document.addEventListener("touchend", reenableBlur);
+    };
+    
+    ["mousedown", "touchstart"].forEach(evt => {
+        brightnessBar.addEventListener(evt, disableBlurWhileDragging, { passive: false });
+    });
+
+    // Initialize with saved brightness value or default to 100%
+    const savedBrightness = localStorage.getItem("wallpaperBrightness") || 100;
+    setBrightness(Number(savedBrightness));
+}
+// ------------------------ End of BG Image --------------------------
 
 // Start image check on page load
 checkAndUpdateImage();

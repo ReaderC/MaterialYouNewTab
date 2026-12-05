@@ -78,6 +78,7 @@ const tr = {
     "claude": "Claude",
     "perplexity": "Perplexity",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Yapay Zeka Araçları",
@@ -151,6 +152,10 @@ const tr = {
 
     // Wallpaper
     "uploadWallpaperText": "Duvar Kağıdı Yükle",
+    "blurStrengthTitle": "Bulanıklık Gücü",
+    "adjustBlurStrengthDesc": "Duvar kağıdı bulanıklığını ayarla",
+    "brightnessTitle": "Parlaklık",
+    "adjustBrightnessDesc": "Duvar kağıdı parlaklığını ayarla",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Bugün için yeni bir duvar kağıdı ayarlamak ister misiniz?",

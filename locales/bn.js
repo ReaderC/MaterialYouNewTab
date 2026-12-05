@@ -187,6 +187,7 @@ const bn = {
     "perplexity": "পারপ্লেক্সিটি",
     "deepseek": "ডিপসিক",
     "metaAI": "মেটা এআই",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "এআই টুলস",
@@ -299,6 +300,10 @@ const bn = {
 
     // Wallpaper
     "uploadWallpaperText": "ওয়ালপেপার দিন",
+    "blurStrengthTitle": "ঝাপসা শক্তি",
+    "adjustBlurStrengthDesc": "ওয়ালপেপার ঝাপসা সামঞ্জস্য করুন",
+    "brightnessTitle": "উজ্জ্বলতা",
+    "adjustBrightnessDesc": "ওয়ালপেপার উজ্জ্বলতা সামঞ্জস্য করুন",
     "opacityTitle": "অস্বচ্ছতা",
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
 

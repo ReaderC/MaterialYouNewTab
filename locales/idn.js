@@ -123,6 +123,7 @@ const idn = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Utilitas AI",
@@ -224,6 +225,10 @@ const idn = {
 
     // Wallpaper
     "uploadWallpaperText": "Unggah Wallpaper",
+    "blurStrengthTitle": "Intensitas Kabur",
+    "adjustBlurStrengthDesc": "Mengatur kabur wallpaper",
+    "brightnessTitle": "Kecerahan",
+    "adjustBrightnessDesc": "Mengatur kecerahan wallpaper",
     "opacityTitle": "Opasitas",
     "adjustOpacityDesc": "Mengatur transparansi antarmuka",
 

@@ -101,6 +101,7 @@ const pl = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Narzędzia AI",
@@ -191,6 +192,10 @@ const pl = {
 
     // Wallpaper
     "uploadWallpaperText": "Prześlij tapetę",
+    "blurStrengthTitle": "Intensywność rozmycia",
+    "adjustBlurStrengthDesc": "Dostosuj rozmycie tapety",
+    "brightnessTitle": "Jasność",
+    "adjustBrightnessDesc": "Dostosuj jasność tapety",
     "opacityTitle": "Przezroczystość",
     "adjustOpacityDesc": "Dostosuj przezroczystość interfejsu",
 

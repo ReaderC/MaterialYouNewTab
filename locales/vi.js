@@ -77,6 +77,7 @@ const vi = {
     "claude": "Claude",
     "perplexity": "Perplexity",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "Công cụ AI",
@@ -146,6 +147,10 @@ const vi = {
 
     // Wallpaper
     "uploadWallpaperText": "Tải hình nền",
+    "blurStrengthTitle": "Cường độ làm mờ",
+    "adjustBlurStrengthDesc": "Điều chỉnh độ mờ hình nền",
+    "brightnessTitle": "Độ sáng",
+    "adjustBrightnessDesc": "Điều chỉnh độ sáng hình nền",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Bạn có muốn đặt một hình ảnh mới làm hình nền cho ngày không?",

@@ -108,6 +108,7 @@ const uz = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AI Vositalari",
@@ -207,6 +208,10 @@ const uz = {
 
     // Wallpaper
     "uploadWallpaperText": "Fon rasmini yuklash",
+    "blurStrengthTitle": "Xira qilish kuchi",
+    "adjustBlurStrengthDesc": "Fon xiraligini sozlash",
+    "brightnessTitle": "Yorqinlik",
+    "adjustBrightnessDesc": "Fon yorqinligini sozlash",
     "opacityTitle": "Shaffoflik",
     "adjustOpacityDesc": "Interfeys shaffofligini sozlash",
 

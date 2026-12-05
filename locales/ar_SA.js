@@ -105,6 +105,7 @@ const ar_SA = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "أدوات الذكاء الاصطناعي",

@@ -28,6 +28,19 @@ const ja = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Wikipedia",
     "quoraEngine": "Quora",
+    "showImageSearch": "画像検索",
+    "showImageSearchInfo": "画像検索ボタンを表示",
+    "searchEnginesTitle": "検索エンジン",
+    "searchEnginesInfo": "検索エンジンの表示/非表示",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "画像",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
 
     // Body - Left Section
     // Greeting
@@ -163,6 +176,7 @@ const ja = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "AIツール",
@@ -275,6 +289,10 @@ const ja = {
 
     // Wallpaper
     "uploadWallpaperText": "壁紙を読み込む",
+    "blurStrengthTitle": "ぼかし強度",
+    "adjustBlurStrengthDesc": "壁紙ので模糊度を調整",
+    "brightnessTitle": "明るさ",
+    "adjustBrightnessDesc": "壁紙の明るさを調整",
     "opacityTitle": "不透明度",
     "adjustOpacityDesc": "背景の透明度を調整",
 

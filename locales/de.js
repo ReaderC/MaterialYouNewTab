@@ -25,6 +25,19 @@ const de = {
     "redditEngine": "Reddit",
     "wikipediaEngine": "Wikipedia",
     "quoraEngine": "Quora",
+    "showImageSearch": "Bildersuche",
+    "showImageSearchInfo": "Bildersuche-Button anzeigen",
+    "searchEnginesTitle": "Suchmaschinen",
+    "searchEnginesInfo": "Suchmaschinen anzeigen oder ausblenden",
+    "hideGoogleEngine": "Google",
+    "hideDuckEngine": "DuckDuckGo",
+    "hideBingEngine": "Bing",
+    "hideBraveEngine": "Brave",
+    "hideYoutubeEngine": "YouTube",
+    "hideImagesEngine": "Bilder",
+    "hideRedditEngine": "Reddit",
+    "hideWikipediaEngine": "Wikipedia",
+    "hideQuoraEngine": "Quora",
 
     // Body - Left Section
     // Greeting
@@ -101,6 +114,7 @@ const de = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
+    "museAI": "Muse AI",
 
     // AI Tools - Modal
     "ai_tools": "KI-Werkzeuge",
@@ -191,6 +205,10 @@ const de = {
 
     // Wallpaper
     "uploadWallpaperText": "Hintergrundbild hochladen",
+    "blurStrengthTitle": "Unschärfestärke",
+    "adjustBlurStrengthDesc": "Hintergrundbild-Unschärfe anpassen",
+    "brightnessTitle": "Helligkeit",
+    "adjustBrightnessDesc": "Hintergrundbild-Helligkeit anpassen",
     "opacityTitle": "Opazität",
     "adjustOpacityDesc": "Transparenz der Schnittstelle anpassen",
 
