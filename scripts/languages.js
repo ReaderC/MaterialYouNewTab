@@ -367,6 +367,7 @@ function applyLanguage(lang) {
     const tooltipMap = [
         { id: "newShortcutButton", key: "addShortcut" },
         { id: "resetButton", key: "resetShortcuts" },
+        { id: "restorePresetsButton", key: "restorePresets" },
         { id: "aiToolIconUploadBtn", key: "uploadIcon" }
     ];
 

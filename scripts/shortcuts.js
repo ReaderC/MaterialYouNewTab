@@ -251,6 +251,7 @@ document.addEventListener("DOMContentLoaded", function () {
         shortcutsContainer: document.getElementById("shortcutsContainer"),
         newShortcutButton: document.getElementById("newShortcutButton"),
         resetShortcutsButton: document.getElementById("resetButton"),
+        restorePresetsButton: document.getElementById("restorePresetsButton"),
         mostVisitedField: document.getElementById("mostVisitedField"),
         mostVisitedCheckbox: document.getElementById("mostVisitedCheckbox"),
         mostVisitedOptions: document.querySelector(".mostVisitedOptions"),
@@ -363,6 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Button events
         dom.newShortcutButton.addEventListener("click", handleNewShortcutClick);
         dom.resetShortcutsButton.addEventListener("click", resetShortcuts);
+        dom.restorePresetsButton.addEventListener("click", restoreMissingPresets);
     }
 
     // Handles the new shortcut button click with animation and focus
@@ -567,16 +569,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Shortcut-specific logos (GitHub and presets), used by getLogoHtml
     function getPresetLogo(hostname) {
-        // GitHub shortcut
-        if (hostname === "github.com") {
-            const img = document.createElement("img");
-            img.src = "./svgs/github-shortcut.svg";
-            img.alt = "";
-            setIconType(img, "default");
-            return img;
-        }
-
-        // Check presets for matching domain
+        // Presets first, so their theme-coloured SVG is used (e.g. GitHub, Bilibili)
         const preset = presets.find(p => p.domains.includes(hostname));
         if (preset) {
             const wrapper = document.createElement("div");
@@ -584,6 +577,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const svgElement = wrapper.firstElementChild;
             setIconType(svgElement, "default");
             return svgElement;
+        }
+
+        // Fallback: upstream's bundled GitHub mark, when no preset matches
+        if (hostname === "github.com") {
+            const img = document.createElement("img");
+            img.src = "./svgs/github-shortcut.svg";
+            img.alt = "";
+            setIconType(img, "default");
+            return img;
         }
 
         return null;
@@ -1180,6 +1182,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Reload
         loadShortcuts();
+    }
+
+    // Restores any preset shortcut (e.g. GitHub) that was deleted,
+    // without touching the user's other shortcuts
+    function restoreMissingPresets() {
+        const normalizeHost = (url) => {
+            try {
+                return new URL(normalizeUrl(url)).hostname.replace(/^www\./, "").toLowerCase();
+            } catch {
+                return url.trim().toLowerCase();
+            }
+        };
+
+        const existingHosts = new Set(shortcutsCache.map(s => normalizeHost(s.url)));
+        const missing = presets.filter(p =>
+            ![p.url, ...p.domains].some(d => existingHosts.has(normalizeHost(d)))
+        );
+
+        if (missing.length === 0) {
+            alertPrompt(getTranslation("noMissingPresets"));
+            return;
+        }
+
+        let restored = 0;
+        for (const preset of missing) {
+            const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
+            if (currentAmount >= MAX_SHORTCUTS) break;
+            addNewShortcut(preset.name, preset.url);
+            restored++;
+        }
+
+        if (restored < missing.length) {
+            alertPrompt(getTranslation("shortcutLimitReached").replace("{max}", localizeNumbers(String(MAX_SHORTCUTS), currentLanguage)));
+        }
     }
 
     // Saves a single shortcut to localStorage

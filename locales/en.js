@@ -98,11 +98,13 @@ const en = {
     // Shortcuts Tooltips
     "addShortcut": "Add shortcut",
     "resetShortcuts": "Reset shortcuts",
+    "restorePresets": "Restore missing presets",
     "deleteShortcut": "Delete shortcut",
     "uploadIcon": "Upload icon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "All saved shortcuts will be deleted and reset to default. Do you want to continue?",
+    "noMissingPresets": "All preset shortcuts are already in your list.",
     "invalidFileTypeMessage": "Please select a valid image file.",
     "invalidSvgMessage": "Inserted SVG is invalid, or it contains unsafe content and cannot be used as an icon.",
     "invalidIconUrlMessage": "Please enter a valid image URL (must start with https://, http://, or data:image/).",
