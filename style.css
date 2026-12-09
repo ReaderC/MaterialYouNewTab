@@ -5491,7 +5491,8 @@ input:checked + .toggle:before {
 }
 
 #resetButton,
-#newShortcutButton {
+#newShortcutButton,
+#restorePresetsButton {
 	fill: var(--textColorDark-blue);
 	border: none;
 	background: color-mix(in srgb, var(--bg-color-blue) 80%, transparent);
@@ -5506,7 +5507,8 @@ input:checked + .toggle:before {
 }
 
 #resetButton:hover,
-#newShortcutButton:hover {
+#newShortcutButton:hover,
+#restorePresetsButton:hover {
 	fill: white;
 	background-color: var(--darkColor-blue);
 }

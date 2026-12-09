@@ -88,8 +88,12 @@ const zh = {
     "shortcutInputUrl": "快捷方式URL",
     "shortcutInputIcon": "自定义图标：URL或SVG（可选）",
 
+    // Shortcuts Tooltips
+    "restorePresets": "恢复缺失的预设",
+
     // Shortcuts Alerts
     "resetShortcutsPrompt": "所有快捷方式将重置为默认值，是否继续？",
+    "noMissingPresets": "预设快捷方式都已在列表中。",
     "invalidFileTypeMessage": "请选择有效的图片文件",
     "invalidSvgMessage": "输入的SVG无效或包含不安全内容，无法用作图标",
     "invalidIconUrlMessage": "请输入有效的图片URL（必须以https://、http://或data:image/开头）",
